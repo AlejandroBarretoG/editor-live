@@ -1,0 +1,264 @@
+/* Estilo para resaltar el elemento de inspección rápida (clic normal) */
+.elemento-inspeccion-seleccionado {
+    outline: 2px dashed #f43f5e !important; /* rose-500 */
+    outline-offset: 2px;
+}
+/* Estilo para resaltar los elementos de la lista LLM (Ctrl+Clic) */
+.elemento-lista-llm {
+    outline: 2px dashed #10b981 !important; /* emerald-500 */
+    outline-offset: 2px;
+}
+
+/* Cursor de inspección cuando el modo está activo */
+body.inspector-activo, body.inspector-activo * {
+    cursor: crosshair;
+}
+
+/* Paneles no deben ser seleccionables */
+.floating-panel, .floating-panel * {
+    cursor: default !important;
+}
+.panel-header {
+    cursor: move !important;
+}
+
+/* --- Estilos para paneles flotantes --- */
+.floating-panel {
+    resize: both;
+    overflow: hidden;
+    z-index: 10000;
+}
+.floating-panel.panel-compactado {
+    height: auto !important;
+    resize: none;
+}
+.floating-panel.panel-compactado .panel-content {
+    display: none;
+}
+
+/* --- Estilos para la vista de árbol (Tree View) --- */
+#tree-view-root ul {
+    padding-left: 1em;
+    border-left: 1px solid #e5e7eb;
+}
+#tree-view-root li {
+    list-style: none;
+    position: relative;
+}
+#tree-view-root .tree-node {
+    padding: 2px 4px;
+    border-radius: 4px;
+    cursor: pointer !important;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+#tree-view-root .tree-node:hover {
+    background-color: #f3f4f6;
+}
+#tree-view-root .tree-node.seleccionado {
+    background-color: #fecaca; /* red-200 */
+    font-weight: bold;
+}
+#tree-view-root .tree-node.llm-seleccionado {
+    background-color: #a7f3d0; /* emerald-200 */
+}
+#tree-view-root .toggle {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    text-align: center;
+    line-height: 1em;
+    margin-right: 4px;
+    font-family: monospace;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+#tree-view-root .toggle.collapsed::before { content: '+'; }
+#tree-view-root .toggle.expanded::before { content: '-'; }
+#tree-view-root ul.collapsed { display: none; }
+.tree-label {
+    margin-left: 8px;
+    font-style: italic;
+    color: #8b5cf6; /* violet-500 */
+    background-color: #f5f3ff; /* violet-50 */
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+/* --- Estilos para botones de control en cabeceras de panel --- */
+.control-btn.active {
+    background-color: #a5b4fc; /* indigo-300 */
+    color: white;
+}
+
+/* --- Estilos para el panel LLM y Variables --- */
+#llm-item-list .llm-item-primary {
+    background-color: #fef9c3; /* yellow-200 */
+    font-weight: bold;
+}
+#llm-item-list .primary-toggle {
+    cursor: pointer;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+#llm-item-list .primary-toggle:hover {
+    background-color: #e5e7eb; /* gray-200 */
+}
+#llm-item-list .primary-toggle.is-primary {
+    color: #f59e0b; /* amber-500 */
+}
+.var-input-group button {
+    transition: background-color 0.2s;
+}
+.var-input-group button.active {
+    background-color: #a5b4fc; /* indigo-300 */
+    color: white;
+}
+
+/* --- ESTILOS: Herramienta de redimensión visual --- */
+#resizer-box {
+    position: fixed;
+    border: 1px solid #3b82f6; /* blue-500 */
+    pointer-events: none; /* Permite hacer clic a través del recuadro */
+    z-index: 9998;
+    box-sizing: border-box;
+    transition: opacity 0.1s ease-in-out;
+    transform-origin: top left; 
+}
+.resizer-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #3b82f6;
+    border: 1px solid white;
+    border-radius: 50%;
+    pointer-events: auto;
+    z-index: 9999;
+}
+.resizer-handle.top-left { top: -5px; left: -5px; cursor: nwse-resize; }
+.resizer-handle.top-right { top: -5px; right: -5px; cursor: nesw-resize; }
+.resizer-handle.bottom-left { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.resizer-handle.bottom-right { bottom: -5px; right: -5px; cursor: nwse-resize; }
+.resizer-handle.top-center { top: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.resizer-handle.bottom-center { bottom: -5px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.resizer-handle.left-center { top: 50%; left: -5px; transform: translateY(-50%); cursor: ew-resize; }
+.resizer-handle.right-center { top: 50%; right: -5px; transform: translateY(-50%); cursor: ew-resize; }
+
+/* --- ESTILOS: Arrastrar en Vista de Árbol --- */
+#tree-view-root .dragging-tree-node > .tree-node {
+    background-color: #dbeafe; /* blue-100 */
+    opacity: 0.7;
+}
+#tree-view-root li.drop-indicator-before::before,
+#tree-view-root li.drop-indicator-after::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #3b82f6; /* blue-500 */
+    z-index: 1;
+}
+#tree-view-root li.drop-indicator-before::before { top: -1px; }
+#tree-view-root li.drop-indicator-after::after { bottom: -1px; }
+
+/* --- ESTILOS: Edición de texto en vivo --- */
+.is-editing {
+     outline: 2px dashed #8b5cf6 !important; /* violet-500 */
+     background-color: #f5f3ff !important; /* violet-50 */
+     cursor: text !important;
+}
+
+/* --- ESTILOS: Panel de Widgets --- */
+.widget-item {
+    cursor: grab;
+    transition: background-color 0.2s;
+}
+.widget-item:hover {
+    background-color: #f0f9ff; /* sky-50 */
+}
+.widget-item.dragging {
+    opacity: 0.5;
+    background-color: #dbeafe; /* blue-100 */
+}
+#main-content-wrapper.drag-over {
+    outline: 2px dashed #22c55e; /* green-500 */
+    outline-offset: -4px;
+}
+.widget-preview {
+    height: 60px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    pointer-events: none;
+    margin-top: 8px;
+}
+.widget-preview-content {
+    transform: scale(0.2);
+    transform-origin: top left;
+    width: 500%; /* Ancho amplio para acomodar contenido antes de escalar */
+}
+
+/* Estilos para icono de colapsar */
+.toggle-icon {
+    transition: transform 0.2s ease-in-out;
+}
+
+/* --- ESTILOS: Resaltado para Inspección de QA --- */
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(234, 179, 8, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+}
+.elemento-qa-highlight {
+    outline: 2px solid #eab308 !important; /* amber-500 */
+    outline-offset: 2px;
+    animation: pulse-border 2s infinite;
+}
+.qa-filter-btn.active {
+    background-color: #a5b4fc; /* indigo-300 */
+    color: white;
+    font-weight: bold;
+}
+
+/* Cursor para modo de añadir elemento manual en QA */
+body.qa-manual-add-active, body.qa-manual-add-active * {
+    cursor: cell !important;
+}
+
+/* --- ESTILOS: Modo Arrastre Visual --- */
+body.drag-mode-activo, body.drag-mode-activo * {
+    cursor: grab !important;
+}
+.is-dragging {
+    opacity: 0.5;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    cursor: grabbing !important;
+}
+.drop-indicator-top, .drop-indicator-bottom, .drop-indicator-inside {
+    position: relative;
+}
+.drop-indicator-top::before, .drop-indicator-bottom::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: rgba(59, 130, 246, 0.7); /* blue-500 con opacidad */
+    z-index: 10001;
+    border-radius: 2px;
+}
+.drop-indicator-top::before { top: -2px; }
+.drop-indicator-bottom::after { bottom: -2px; }
+.drop-indicator-inside {
+    outline: 2px solid rgba(59, 130, 246, 0.9) !important;
+    outline-offset: 2px;
+    background-color: rgba(59, 130, 246, 0.1) !important;
+}
